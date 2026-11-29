@@ -538,32 +538,49 @@
   }
 }
 .nav-resume {
-  border: 1px solid var(--lime);
+  border: 1px solid var(--accent);
   padding: 9px 14px;
-  color: var(--lime);
+  color: var(--accent) !important;
   transition: all 0.3s ease;
 }
 
 .nav-resume:hover {
-  background: var(--lime);
-  color: #111416;
+  background: var(--accent);
+  color: var(--bg) !important;
 }
   </style>
 </head>
 
 <body>
 
-  <header>
-    <div class="container nav">
-      <a href="#" class="logo">DORA<span>.</span>CREATES</a>
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">DORA<span>.</span>ENGINEER</a>
 
-      <ul class="nav-links">
-        <li><a href="#about"><span class="nav-index">01</span> About</a></li>
-        <li><a href="#projects"><span class="nav-index">02</span> Work</a></li>
-        <li><a href="#contact"><span class="nav-index">03</span> Contact</a></li>
-      </ul>
-    </div>
-  </header>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+
+      <li>
+        <a href="https://www.linkedin.com/in/dora-m/"
+           target="_blank"
+           rel="noopener noreferrer">
+          LinkedIn ↗
+        </a>
+      </li>
+
+      <li>
+        <a href="resume.pdf"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="nav-resume">
+          Resume ↓
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
 
   <main>
 

@@ -424,6 +424,120 @@
         flex-direction: column;
       }
     }
+    
+/* HERO ANIMATIONS */
+.hero-content {
+  animation: fadeUp 1s ease both;
+}
+
+.visual {
+  animation: fadeIn 1.4s ease both;
+}
+
+/* Subtle animated technical grid */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(197, 243, 107, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(197, 243, 107, 0.035) 1px, transparent 1px);
+  background-size: 55px 55px;
+  mask-image: linear-gradient(to right, black, transparent 85%);
+  animation: gridMove 18s linear infinite;
+  pointer-events: none;
+}
+
+.hero-content,
+.visual {
+  position: relative;
+  z-index: 1;
+}
+
+/* PROJECT CARD INTERACTIONS */
+.project-card {
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    background 0.35s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-7px);
+  border-color: #C5F36B;
+  background: #252d2e;
+}
+
+/* NAVIGATION UNDERLINE */
+.nav-links a {
+  position: relative;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 1px;
+  background: #C5F36B;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* SCROLL REVEALS */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ANIMATION KEYFRAMES */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes gridMove {
+  from { background-position: 0 0; }
+  to { background-position: 55px 55px; }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
   </style>
 </head>
 
@@ -649,5 +763,31 @@
     </div>
   </footer>
 
+<script>
+  const revealElements = document.querySelectorAll(
+    ".about, .projects, .contact, .project-card"
+  );
+
+  revealElements.forEach((element) => {
+    element.classList.add("reveal");
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12
+  });
+
+  revealElements.forEach((element) => {
+    observer.observe(element);
+  });
+</script>
+
+  
 </body>
 </html>

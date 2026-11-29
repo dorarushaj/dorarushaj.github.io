@@ -1,2 +1,2 @@
-# dora-creates.github.io
+# dorarushaj.github.io
 Personal engineering portfolio
